@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSInvestments</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400&display=swap');
+
+  *, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  :root {
+    --bg: #0c0c0c;
+    --surface: #141414;
+    --text: #e8e6e3;
+    --muted: #5a5a5a;
+    --ghost: #333333;
+    --accent: #8a8a8a;
+    --rule: rgba(255,255,255,0.06);
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  /* ── PAGE ── */
+  .page {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 clamp(32px, 6vw, 80px);
+  }
+
+  /* ── HEADER ── */
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: clamp(32px, 4vh, 52px) 0;
+    flex-shrink: 0;
+  }
+
+  .logo {
+    font-size: clamp(10px, 0.72vw, 11.5px);
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  nav a {
+    font-size: clamp(9px, 0.62vw, 10.5px);
+    font-weight: 300;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-left: clamp(28px, 3.5vw, 52px);
+    transition: color 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
+
+  /* ── RULE ── */
+  .rule {
+    width: 100%;
+    height: 1px;
+    background: var(--rule);
+    flex-shrink: 0;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 0;
+  }
+
+  .hero-inner {
+    transform: translateY(-3vh);
+  }
+
+  .hero h1 {
+    font-size: clamp(32px, 4.5vw, 72px);
+    font-weight: 200;
+    letter-spacing: -0.04em;
+    line-height: 1.06;
+    color: var(--text);
+  }
+
+  .hero-sub {
+    font-size: clamp(11px, 0.82vw, 14px);
+    font-weight: 300;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    margin-top: clamp(18px, 2.5vh, 32px);
+  }
+
+  .cta-group {
+    display: flex;
+    gap: clamp(10px, 0.8vw, 14px);
+    margin-top: clamp(32px, 4.5vh, 56px);
+    justify-content: center;
+  }
+
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: clamp(8.5px, 0.6vw, 10px);
+    font-weight: 300;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: clamp(12px, 1.4vh, 17px) clamp(28px, 2.6vw, 44px);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: all 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    border: 1px solid var(--text);
+  }
+
+  .btn-primary:hover {
+    background: transparent;
+    color: var(--text);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--ghost);
+  }
+
+  .btn-ghost:hover {
+    color: var(--text);
+    border-color: var(--accent);
+  }
+
+  /* ── BOTTOM ── */
+  .bottom {
+    flex-shrink: 0;
+    padding-bottom: clamp(24px, 3vh, 40px);
+  }
+
+  .bottom .rule {
+    margin-bottom: clamp(26px, 3.2vh, 42px);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .grid-col {
+    padding-right: clamp(20px, 2.5vw, 48px);
+  }
+
+  .grid-col:last-child {
+    padding-right: 0;
+  }
+
+  .grid-label {
+    font-size: clamp(8px, 0.55vw, 9.5px);
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: clamp(12px, 1.6vh, 20px);
+  }
+
+  .grid-col p,
+  .grid-col a {
+    font-size: clamp(11px, 0.76vw, 12.5px);
+    font-weight: 300;
+    color: var(--accent);
+    line-height: 1.9;
+    text-decoration: none;
+    display: block;
+    letter-spacing: 0.01em;
+    transition: color 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+
+  .grid-col a:hover {
+    color: var(--text);
+  }
+
+  /* ── FOOTER ── */
+  .foot {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: clamp(16px, 1.8vh, 24px) 0;
+    border-top: 1px solid var(--rule);
+  }
+
+  .foot span {
+    font-size: clamp(8px, 0.52vw, 9.5px);
+    font-weight: 300;
+    color: var(--ghost);
+    letter-spacing: 0.04em;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .grid {
+      grid-template-columns: repeat(2, 1fr);
+      row-gap: clamp(20px, 3vh, 30px);
+    }
+
+    .grid-col { padding-right: 20px; }
+
+    nav a { margin-left: 20px; }
+
+    .foot {
+      flex-direction: column;
+      gap: 4px;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .cta-group {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .btn { width: 200px; text-align: center; }
+  }
+
+  @media (max-height: 640px) {
+    header { padding: 20px 0; }
+
+    .hero-inner { transform: translateY(-1vh); }
+
+    .hero h1 { font-size: clamp(24px, 3.2vw, 42px); }
+
+    .hero-sub { margin-top: 10px; }
+
+    .cta-group { margin-top: 20px; }
+
+    .bottom { padding-bottom: 16px; }
+    .bottom .rule { margin-bottom: 16px; }
+
+    .foot { padding: 12px 0; }
+  }
+
+  /* ── ENTRANCE ── */
+  @keyframes emerge {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+
+  header {
+    animation: fade 1s cubic-bezier(0.25, 0.1, 0.25, 1) 0.2s both;
+  }
+
+  .hero-inner {
+    animation: emerge 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.4s both;
+  }
+
+  .bottom {
+    animation: fade 1.2s cubic-bezier(0.25, 0.1, 0.25, 1) 0.9s both;
+  }
+
+  .foot {
+    animation: fade 1s cubic-bezier(0.25, 0.1, 0.25, 1) 1.2s both;
+  }
+</style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <div class="logo">Valore Capital</div>
+      <nav>
+        <a href="#strategy">Strategy</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <div class="rule"></div>
+
+    <main class="hero">
+      <div class="hero-inner">
+        <h1>Building Value<br>Through Discipline</h1>
+        <p class="hero-sub">Private equity for Europe's fragmented mid-market</p>
+        <div class="cta-group">
+          <a href="#investors" class="btn btn-primary">Investors</a>
+          <a href="#sellers" class="btn btn-ghost">Sellers</a>
+        </div>
+      </div>
+    </main>
+
+    <section class="bottom">
+      <div class="rule"></div>
+      <div class="grid">
+        <div class="grid-col">
+          <div class="grid-label">Strategy</div>
+          <p>Buy &amp; Build</p>
+          <p>Fragmented markets</p>
+          <p>Cash-flow focus</p>
+        </div>
+        <div class="grid-col">
+          <div class="grid-label">Geography</div>
+          <p>Italy</p>
+          <p>Spain</p>
+          <p>France</p>
+        </div>
+        <div class="grid-col">
+          <div class="grid-label">Parameters</div>
+          <p>IRR 25%+</p>
+          <p>Horizon 3–5y</p>
+          <p>Ticket €1–5M</p>
+        </div>
+        <div class="grid-col">
+          <div class="grid-label">Inquiries</div>
+          <a href="mailto:ir@valorecapital.com">ir@valorecapital.com</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>&copy; 2026 RSInvestments</span>
+      <span>Qualified investors only</span>
+    </footer>
+
+  </div>
+</body>
+</html>
